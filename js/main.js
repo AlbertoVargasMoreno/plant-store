@@ -1,4 +1,10 @@
 (function() {
+    // Load background image when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadBackgroundImage);
+    } else {
+      loadBackgroundImage();
+    }
     setupLightbox();
     setupBurgerMenu();
   })();
@@ -30,4 +36,34 @@ function setupBurgerMenu() {
     , toggleClasses(body, burgerContain, burgerNav)
     , false
   );
+}
+
+// Progressive background image loading
+function loadBackgroundImage() {
+  const titleElement = document.querySelector('.title');
+  if (!titleElement) return;
+
+  // Create a new image element to preload
+  const img = new Image();
+  
+  img.onload = function() {
+    console.log('image onload');
+      // Image loaded successfully, apply it to the background
+      titleElement.style.backgroundImage = 
+          'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.1)), url(../images/orlova-maria-x3Z_YxnUh54-unsplash.avif)';
+      titleElement.style.backgroundSize = 'cover';
+      titleElement.style.backgroundPosition = 'center';
+      titleElement.style.backgroundRepeat = 'no-repeat';
+      
+      // Add a class to indicate the image has loaded
+      titleElement.classList.add('bg-loaded');
+  };
+
+  img.onerror = function() {
+      console.warn('Background image failed to load');
+      // Keep the fallback background color
+  };
+
+  // Start loading the image
+  img.src = 'images/orlova-maria-x3Z_YxnUh54-unsplash.avif';
 }
