@@ -2,7 +2,7 @@
 
 @font-face {
     font-family: "magnolia";
-    src: url("fonts/MagnoliaLight.ttf");
+    src: url("../fonts/MagnoliaLight.ttf");
 }
 
 
@@ -16,8 +16,11 @@ body {
     flex-direction: column;
     align-items: center;
     height: 100vh;
-    background: linear-gradient(rgba(0, 0, 0, 0.6),rgba(0, 0, 0, 0.1)),
-         url('images/orlova-maria-x3Z_YxnUh54-unsplash.avif');
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.6)
+        ,rgba(0, 0, 0, 0.1))
+        , url('../images/orlova-maria-x3Z_YxnUh54-unsplash_1_11zon.jpg'
+        );
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat; 
